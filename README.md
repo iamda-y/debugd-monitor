@@ -11,21 +11,18 @@ The daemon sleeps with zero CPU overhead and reacts the instant a D-Bus client d
 
 ## Installation:
 
-#### <u>Requires ChromeOS Developer Mode with rootfs verification disabled.</u>
+#### <u>Requires ChromeOS Developer Mode</u>
+#### <u>Installation disables rootfs verification.</u>
 
 ```shell
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/iamda-y/debugd-monitor/main/install.sh)"
-```
-
-## Verification:
-
-```shell
-status debugd-monitor
-croslog --identifier=debugd-monitor
+sudo mkdir -p /usr/local/bin/debugd-monitor
+curl -fsSL [https://github.com/iamda-y/debugd-monitor/archive/refs/heads/main.zip](https://github.com/iamda-y/debugd-monitor/archive/refs/heads/main.zip) -o /tmp/debugd-monitor.zip
+sudo bsdtar -xf /tmp/debugd-monitor.zip --strip-components=1 -C /usr/local/bin/debugd-monitor
+sudo /usr/local/bin/debugd-monitor/install.sh
 ```
 
 ## Uninstallation:
 
 ```shell
-# TODO
+sudo /usr/local/bin/debugd-monitor/uninstall.sh
 ```
