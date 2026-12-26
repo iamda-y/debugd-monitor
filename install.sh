@@ -10,6 +10,7 @@ if ! sudo test -w /etc/init; then
 fi
 
 if sudo test -w /etc/init; then
+    echo "Downloading debugd-monitor.py..."
     sudo curl -fsSL "$REPO/debugd-monitor.py" -o /usr/local/bin/debugd-monitor.py
     sudo chmod 0755 /usr/local/bin/debugd-monitor.py
     sudo curl -fsSL "$REPO/debugd-monitor.conf" -o /etc/init/debugd-monitor.conf
