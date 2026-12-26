@@ -11,7 +11,7 @@ The daemon sleeps with zero CPU overhead and reacts the instant a D-Bus client d
 
 ## Installation:
 
-```shell
+```bash
 sudo mkdir -p /usr/local/bin/debugd-monitor
 curl -fsSL https://github.com/iamda-y/debugd-monitor/archive/refs/heads/main.zip -o /tmp/debugd-monitor.zip
 sudo bsdtar -xf /tmp/debugd-monitor.zip --strip-components=1 -C /usr/local/bin/debugd-monitor
@@ -21,6 +21,6 @@ sudo bash /usr/local/bin/debugd-monitor/install.sh
 
 ## Uninstallation:
 
-```shell
+```bash
 sudo /usr/local/bin/debugd-monitor/uninstall.sh
 ```
