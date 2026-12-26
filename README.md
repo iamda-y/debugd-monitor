@@ -16,7 +16,7 @@ The daemon sleeps with zero CPU overhead and reacts the instant a D-Bus client d
 
 ```shell
 sudo mkdir -p /usr/local/bin/debugd-monitor
-curl -fsSL [https://github.com/iamda-y/debugd-monitor/archive/refs/heads/main.zip](https://github.com/iamda-y/debugd-monitor/archive/refs/heads/main.zip) -o /tmp/debugd-monitor.zip
+curl -fsSL https://github.com/iamda-y/debugd-monitor/archive/refs/heads/main.zip -o /tmp/debugd-monitor.zip
 sudo bsdtar -xf /tmp/debugd-monitor.zip --strip-components=1 -C /usr/local/bin/debugd-monitor
 sudo /usr/local/bin/debugd-monitor/install.sh
 ```
