@@ -1,6 +1,6 @@
 # debugd-monitor
 
-A zero-idle Upstart daemon that automatically reaps `debugd` workers left behind when `shell --isolated` disconnects.
+A daemon that automatically reaps `debugd` workers left behind when `shell --isolated` disconnects.
 
 **Related issue:** [b/598892770](https://issuetracker.google.com/issues/598892770)
 
