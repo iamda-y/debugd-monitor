@@ -15,19 +15,14 @@ ensure_rw_rootfs() {
 }
 
 ensure_linker() {
-    if ldconfig -p 2>/dev/null | grep -qE "[[:space:]]${LIB_NAME}[[:space:]]"; then
-        return 0
-    fi
+    ldconfig -p 2>/dev/null | grep -qE "[[:space:]]${LIB_NAME}[[:space:]]" && return 0
     [[ -e "${LIB_DIR}/${LIB_NAME}" ]] || return 0
     command -v ldconfig >/dev/null 2>&1 || return 0
 
-    if [[ -d /etc/ld.so.conf.d && -w /etc/ld.so.conf.d ]]; then
-        printf '%s\n' "$LIB_DIR" > /etc/ld.so.conf.d/debugd-monitor-python.conf
-    elif [[ -w /etc/ld.so.conf || ( ! -e /etc/ld.so.conf && -w /etc ) ]]; then
+    if [[ -w /etc/ld.so.conf || ( ! -e /etc/ld.so.conf && -w /etc ) ]]; then
         grep -qxF "$LIB_DIR" /etc/ld.so.conf 2>/dev/null || printf '%s\n' "$LIB_DIR" >> /etc/ld.so.conf
+        ldconfig
     fi
-
-    ldconfig
 }
 
 main() {
