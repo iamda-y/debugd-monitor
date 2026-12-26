@@ -100,7 +100,7 @@ def purge() -> None:
             os.kill(debugd, signal.SIGKILL)
         except ProcessLookupError:
             continue
-        print(time.strftime('%F %T'), f'dbus-monitor: killed {debugd}', flush=True)
+        print(f'dbus-monitor: killed {debugd}', flush=True)
 
 
 @contextmanager
