@@ -13,6 +13,7 @@ if sudo test -w /etc/init; then
     echo "Downloading debugd-monitor.py..."
     sudo curl -fsSL "$REPO/debugd-monitor.py" -o /usr/local/bin/debugd-monitor.py
     sudo chmod 0755 /usr/local/bin/debugd-monitor.py
+    echo "Downloading debugd-monitor.conf..."
     sudo curl -fsSL "$REPO/debugd-monitor.conf" -o /etc/init/debugd-monitor.conf
     sudo chmod 0644 /etc/init/debugd-monitor.conf
     sudo initctl reload-configuration
