@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+__author__ = 'IAMDAY'
+
 import os
 import signal
 import subprocess
@@ -158,6 +160,3 @@ def debugd() -> None:
 
 if __name__ == '__main__':
     debugd()
-
-
-__author__ = 'Days'
