@@ -100,7 +100,7 @@ def purge() -> None:
             os.kill(debugd, signal.SIGKILL)
         except ProcessLookupError:
             continue
-        print(f'dbus-monitor: killed {debugd}', flush=True)
+        print(f'debugd-monitor: killed {debugd}', flush=True)
 
 
 @contextmanager
@@ -141,18 +141,18 @@ def event(lines):  # yields once per client that left the bus
 
 def fixes() -> None:
     if os.geteuid():
-        raise SystemExit('dbus-monitor: must run as root')
+        raise SystemExit('debugd-monitor: must run as root')
 
     with shell() as lines:
         purge()
         for _ in event(lines):
             purge()
 
-    raise SystemExit('dbus-monitor: exited')
+    raise SystemExit('debugd-monitor: exited')
 
 
 def debugd() -> None:
-    print('dbus-monitor: started', flush=True)
+    print('debugd-monitor: started', flush=True)
     fixes()
 
 
