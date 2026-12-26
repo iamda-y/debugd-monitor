@@ -3,6 +3,11 @@ set -e
 
 REPO="https://raw.githubusercontent.com/iamda-y/debugd-monitor/main"
 
+# Try remounting rw first in case rootfs verification is already off
+if ! sudo test -w /etc/init; then
+    sudo mount -o remount,rw / 2>/dev/null || true
+fi
+
 if sudo test -w /etc/init; then
     sudo curl -fsSL "$REPO/debugd-monitor.py" -o /usr/local/bin/debugd-monitor.py
     sudo chmod 0755 /usr/local/bin/debugd-monitor.py
@@ -14,6 +19,6 @@ if sudo test -w /etc/init; then
     sudo initctl restart debugd-monitor 2>/dev/null || sudo initctl start debugd-monitor
 else
     sudo /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification --force
-    read -r -p "Rootfs verification disabled. Reboot now? [Y/n]: " confirm </dev/tty
+    read -r -p "Rootfs verification disabled. Reboot now? (Re-run install.sh after reboot) [Y/n]: " confirm </dev/tty
     [[ -z "$confirm" || "${confirm,,}" == y* ]] && sudo reboot
 fi
