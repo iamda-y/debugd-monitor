@@ -16,10 +16,13 @@ if sudo test -w /etc/init; then
     echo "Downloading debugd-monitor.conf..."
     sudo curl -fsSL "$REPO/debugd-monitor.conf" -o /etc/init/debugd-monitor.conf
     sudo chmod 0644 /etc/init/debugd-monitor.conf
+    echo "Reloading daemon configuration..."
     sudo initctl reload-configuration
     sudo initctl restart debugd-monitor 2>/dev/null || sudo initctl start debugd-monitor
 else
+    echo "Root filesystem is not writable. Disabling rootfs verification..."
     sudo /usr/share/vboot/bin/make_dev_ssd.sh --remove_rootfs_verification --force
-    read -r -p "Rootfs verification disabled. Reboot now? (Re-run install.sh after reboot) [Y/n]: " confirm </dev/tty
+    echo "Rootfs verification disabled. Re-run install.sh after rebooting to finish setup."
+    read -r -p "Reboot now? [Y/n]: " confirm </dev/tty
     [[ -z "$confirm" || "${confirm,,}" == y* ]] && sudo reboot
 fi
