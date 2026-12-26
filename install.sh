@@ -3,7 +3,9 @@ set -e
 
 REPO="https://raw.githubusercontent.com/iamda-y/debugd-monitor/main"
 
+# Try remounting rw first in case rootfs verification is already off
 if ! sudo test -w /etc/init; then
+    echo "Remounting root filesystem read-write..."
     sudo mount -o remount,rw / 2>/dev/null || true
 fi
 
