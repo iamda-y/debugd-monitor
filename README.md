@@ -11,9 +11,6 @@ The daemon sleeps with zero CPU overhead and reacts the instant a D-Bus client d
 
 ## Installation:
 
-#### <u>Requires ChromeOS Developer Mode</u>
-#### <u>Installation disables rootfs verification.</u>
-
 ```shell
 sudo mkdir -p /usr/local/bin/debugd-monitor
 curl -fsSL https://github.com/iamda-y/debugd-monitor/archive/refs/heads/main.zip -o /tmp/debugd-monitor.zip
