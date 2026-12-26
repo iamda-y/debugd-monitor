@@ -124,7 +124,7 @@ def shell():
         event.wait()
 
 
-def event(lines):  # yields once per client that left the bus
+def event(lines):
     watch = False
     args: list[bytes] = []
     for raw in lines:
