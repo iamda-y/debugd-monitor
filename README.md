@@ -1,9 +1,9 @@
 # debugd-monitor
 
+The daemon checks child `debugd` workers for closed terminals paired with high CPU activity.  
 The daemon reaps orphaned `debugd` workers left behind `shell --isolated` disconnections.  
 The daemon instantly terminates runaway processes while leaving active sessions untouched.  
 The daemon idles with zero CPU usage and wakes immediately when a D-Bus client disconnects.  
-The daemon checks child `debugd` workers for closed terminals paired with high CPU activity.  
 
 ## Installation
 
